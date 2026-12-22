@@ -1,58 +1,63 @@
+
 #include "push_swap.h"
 
-static t_stack	*remove_top(t_stack **head)
+static t_node	*remove_top(t_stack *stack)
 {
-	t_stack	*tmp;
+	t_node	*node;
 
-	tmp = *head;
-	if (tmp->next == tmp)
-		*head = NULL;
+	node = stack->top;
+	if (stack->size == 1)
+		stack->top = NULL;
 	else
 	{
-		*head = tmp->next;
-		(*head)->prev = tmp->prev;
-		(*head)->prev->next = *head;
+		stack->top = node->next;
+		stack->top->previous = node->previous;
+		node->previous->next = stack->top;
 	}
-	return (tmp);
+	stack->size--;
+	return (node);
 }
 
-static void	push_top(t_stack **head, t_stack *node)
+static void	push_top(t_stack *stack, t_node *node)
 {
-	t_stack	*tail;
+	t_node	*last;
 
-	if (!*head)
+	if (!stack->top)
 	{
 		node->next = node;
-		node->prev = node;
+		node->previous = node;
 	}
 	else
 	{
-		tail = (*head)->prev;
-		node->next = *head;
-		node->prev = tail;
-		tail->next = node;
-		(*head)->prev = node;
+		last = stack->top->previous;
+		node->next = stack->top;
+		node->previous = last;
+		last->next = node;
+		stack->top->previous = node;
 	}
-	*head = node;
+	stack->top = node;
+	stack->size++;
 }
 
-void	pb(t_stack **headA, t_stack **headB)
+void	pa(t_stack *a, t_stack *b)
 {
-	t_stack	*tmp;
+	t_node	*node;
 
-	if (!headA || !*headA || !headB)
+	if (!a || !b || !b->top)
 		return ;
-	tmp = remove_top(headA);
-	push_top(headB, tmp);
-	write(1, "pb\n", 3);
-}
-void	pa(t_stack **headA, t_stack **headB)
-{
-	t_stack	*tmp;
-
-	if (!headB || !*headB || !headA)
-		return ;
-	tmp = remove_top(headB);
-	push_top(headA, tmp);
+	node = remove_top(b);
+	push_top(a, node);
 	write(1, "pa\n", 3);
 }
+
+void	pb(t_stack *a, t_stack *b)
+{
+	t_node	*node;
+
+	if (!a || !b || !a->top)
+		return ;
+	node = remove_top(a);
+	push_top(b, node);
+	write(1, "pb\n", 3);
+}
+

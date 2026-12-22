@@ -66,7 +66,7 @@ int			flag_identifier(char *av, t_tools *t, int *set_strat);
 int			strat_setter(t_tools *t, t_strategy s, int *set_strat);
 int			token_parser(const char *av, t_stack *a);
 int			duplicate_checker(t_stack *stack, int value);
-char>---**split_perso(char const *s);
+char **split_perso(char const *s);
 int	ft_isspace(char c);
 //Stack management
 t_node		*create_node(int value);
@@ -89,6 +89,9 @@ void		rr(t_stack *a, t_stack *b);
 void		rra(t_stack *a);
 void		rrb(t_stack *b);
 void		rrr(t_stack *a, t_stack *b);
+
+// sorting
+ void simple_sort(t_tools *tools);
 
 #endif
 

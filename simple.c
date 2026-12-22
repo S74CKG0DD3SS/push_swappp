@@ -1,4 +1,4 @@
-
+nclude "push_swap.h"
 static int	find_position(t_stack *a, int rank)
 {
 	t_node	*current;
