@@ -1,18 +1,23 @@
-
 #include "push_swap.h"
 
-int	main(int ac, char **av)
+int	main(int argc, char **argv)
 {
 	t_tools	tools;
 
-	if (ac < 2)
+	if (argc < 2)
 		return (0);
 	ft_memset(&tools, 0, sizeof(t_tools));
-	if (!arg_parser(ac, av, &tools))
+	tools.strategy = SIMPLE_STRATEGY;
+	if (!arg_parser(argc, argv, &tools))
 	{
 		write(2, "Error\n", 6);
 		free_stack(&tools.a);
 		return (1);
+	}
+	if (tools.a.size <= 1)
+	{
+		free_stack(&tools.a);
+		return (0);
 	}
 	rank_stack(&tools.a);
 	tools.disorder = compute_disorder(&tools.a);
@@ -21,4 +26,3 @@ int	main(int ac, char **av)
 	free_stack(&tools.b);
 	return (0);
 }
-

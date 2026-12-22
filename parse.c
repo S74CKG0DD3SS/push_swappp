@@ -6,7 +6,7 @@
 /*   By: roel-oua <<roel-oua@student.1337.ma>>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/20 15:04:59 by anel-kam          #+#    #+#             */
-/*   Updated: 2026/12/21 00:06:49 by roel-oua         ###   ########.fr       */
+/*   Updated: 2026/12/22 20:47:38 by roel-oua         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,21 +57,18 @@ int	arg_parser(int ac, char **av, t_tools *t)
 	index = 1;
 	set_strat = 0;
 	while (index < ac)
-	{
-		if (t->a.size == 0)
-		{
-			checker = flag_identifier(av[index], t, &set_strat);
-			if (checker < 0)
-				return (0);
-			if (checker > 0)
-			{
-				index++;
-				continue ;
-			}
-			if (!token_parser(av[index], &t->a)) 
-				return (0);
-			index++;
-		}
-	}
+{
+    checker = flag_identifier(av[index], t, &set_strat);
+    if (checker < 0)
+        return (0);
+    if (checker > 0)
+    {
+        index++;
+        continue ;
+    }
+    if (!token_parser(av[index], &t->a))
+        return (0);
+    index++;
+}
 	return (1);
 }

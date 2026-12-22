@@ -67,6 +67,17 @@ void	simple_sort(t_tools *tools)
 
 	if (!tools || !tools->a.top || tools->a.size < 2)
 		return ;
+	if (tools->a.size == 2)
+	{
+		if (tools->a.top->rank > tools->a.top->next->rank)
+			sa(&tools->a);
+		return ;
+	}
+	if (tools->a.size == 3)
+	{
+		sort_three(&tools->a);
+		return ;
+	}
 	while (tools->a.size > 1)
 		pb(&tools->a, &tools->b);
 	while (tools->b.size)
@@ -78,4 +89,3 @@ void	simple_sort(t_tools *tools)
 	pos = min_position(&tools->a);
 	rotate_a(&tools->a, pos);
 }
-
