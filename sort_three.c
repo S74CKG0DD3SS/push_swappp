@@ -1,29 +1,30 @@
+
 #include "push_swap.h"
 
-void	sort_three(t_stack **head)
+void	sort_three(t_stack *a)
 {
-	int	a;
-	int	b;
+	int	first;
+	int	second;
+	int	third;
 
-	a = (*head)->value;
-	b = (*head)->next->value;
-	if (a > b && a > (*head)->next->next->value)
+	if (!a || !a->top || a->size != 3)
+		return ;
+	first = a->top->value;
+	second = a->top->next->value;
+	third = a->top->next->next->value;
+	if (first > second && first > third)
 	{
-		ra(head);
-		if ((*head)->value > (*head)->next->value)
-			sa(head);
+		ra(a);
+		if (second > third)
+			sa(a);
 	}
-	else if (b > a && b > (*head)->next->next->value)
+	else if (second > first && second > third)
 	{
-		rra(head);
-		if ((*head)->value > (*head)->next->value)
-			sa(head);
+		rra(a);
+		if (third > first)
+			sa(a);
 	}
-	else
-	{
-		if (a > b)
-			sa(head);
-		else
-			return;
-	}
+	else if (first > second)
+		sa(a);
 }
+

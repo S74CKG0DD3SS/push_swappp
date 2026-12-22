@@ -92,6 +92,7 @@ void		rrr(t_stack *a, t_stack *b);
 
 // sorting
  void simple_sort(t_tools *tools);
+ void	sort_three(t_stack *a);
 
 #endif
 

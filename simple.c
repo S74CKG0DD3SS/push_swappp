@@ -1,9 +1,13 @@
-nclude "push_swap.h"
+
+#include "push_swap.h"
+
 static int	find_position(t_stack *a, int rank)
 {
 	t_node	*current;
 	int		pos;
 
+	if (!a || !a->top || a->size < 1)
+		return (0);
 	current = a->top;
 	pos = 0;
 	while (pos < a->size)
@@ -20,6 +24,8 @@ static void	rotate_a(t_stack *a, int pos)
 {
 	int	mid;
 
+	if (!a || !a->top || a->size < 2 || pos <= 0)
+		return ;
 	mid = a->size / 2;
 	if (pos <= mid)
 	{
@@ -41,6 +47,8 @@ static int	min_position(t_stack *a)
 	t_node	*current;
 	int		pos;
 
+	if (!a || !a->top || a->size < 1)
+		return (0);
 	current = a->top;
 	pos = 0;
 	while (pos < a->size)
@@ -57,7 +65,7 @@ void	simple_sort(t_tools *tools)
 {
 	int	pos;
 
-	if (!tools || tools->a.size < 2)
+	if (!tools || !tools->a.top || tools->a.size < 2)
 		return ;
 	while (tools->a.size > 1)
 		pb(&tools->a, &tools->b);

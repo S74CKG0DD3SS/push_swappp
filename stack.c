@@ -6,11 +6,32 @@
 /*   By: roel-oua <<roel-oua@student.1337.ma>>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/20 22:41:25 by anel-kam          #+#    #+#             */
-/*   Updated: 2026/12/21 00:14:42 by roel-oua         ###   ########.fr       */
+/*   Updated: 2026/12/22 20:23:57 by roel-oua         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
+
+void	free_stack(t_stack	*stack)
+{
+	t_node	*node;
+	t_node	*tmp_node;
+	int		index;
+
+	index = 0;
+	if (!stack || !stack->top || stack->size == 0)
+		return ;
+	node = stack->top;
+	while (index < stack->size)
+	{
+		tmp_node = node->next;
+		free(node);
+		node = tmp_node;
+		index++;
+	}
+	stack->top = NULL;
+	stack->size = 0;
+}
 
 t_node	*create_node(int value)
 {

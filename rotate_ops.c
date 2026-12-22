@@ -3,7 +3,7 @@
 
 void	ra(t_stack *a)
 {
-	if (!a || a->size < 2)
+	if (!a || !a->top || a->size < 2)
 		return ;
 	a->top = a->top->next;
 	write(1, "ra\n", 3);
@@ -11,7 +11,7 @@ void	ra(t_stack *a)
 
 void	rb(t_stack *b)
 {
-	if (!b || b->size < 2)
+	if (!b || !b->top || b->size < 2)
 		return ;
 	b->top = b->top->next;
 	write(1, "rb\n", 3);
@@ -19,12 +19,20 @@ void	rb(t_stack *b)
 
 void	rr(t_stack *a, t_stack *b)
 {
-	if ((!a || a->size < 2) && (!b || b->size < 2))
-		return ;
-	if (a && a->size >= 2)
+	int	rotated;
+
+	rotated = 0;
+	if (a && a->top && a->size > 1)
+	{
 		a->top = a->top->next;
-	if (b && b->size >= 2)
+		rotated = 1;
+	}
+	if (b && b->top && b->size > 1)
+	{
 		b->top = b->top->next;
-	write(1, "rr\n", 3);
+		rotated = 1;
+	}
+	if (rotated)
+		write(1, "rr\n", 3);
 }
 
