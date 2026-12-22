@@ -1,66 +1,56 @@
 
 #include "push_swap.h"
 
-static t_node	*remove_top(t_stack *stack)
+static void	swap(t_stack *stack)
 {
-	t_node	*node;
+	t_node	*first;
+	t_node	*second;
+	int		tmp;
 
-	node = stack->top;
-	if (stack->size == 1)
-		stack->top = NULL;
-	else
-	{
-		stack->top = node->next;
-		stack->top->previous = node->previous;
-		node->previous->next = stack->top;
-	}
-	stack->size--;
-	node->next = NULL;
-	node->previous = NULL;
-	return (node);
-}
-
-static void	push_top(t_stack *stack, t_node *node)
-{
-	t_node	*last;
-
-	if (stack->size == 0)
-	{
-		stack->top = node;
-		node->next = node;
-		node->previous = node;
-	}
-	else
-	{
-		last = stack->top->previous;
-		node->next = stack->top;
-		node->previous = last;
-		last->next = node;
-		stack->top->previous = node;
-		stack->top = node;
-	}
-	stack->size++;
-}
-
-void	pa(t_stack *a, t_stack *b)
-{
-	t_node	*node;
-
-	if (!a || !b || !b->top || b->size == 0)
+	if (!stack || stack->size < 2)
 		return ;
-	node = remove_top(b);
-	push_top(a, node);
-	write(1, "pa\n", 3);
+	first = stack->top;
+	second = first->next;
+	tmp = first->value;
+	first->value = second->value;
+	second->value = tmp;
+	tmp = first->rank;
+	first->rank = second->rank;
+	second->rank = tmp;
 }
 
-void	pb(t_stack *a, t_stack *b)
+void	sa(t_stack *a)
 {
-	t_node	*node;
-
-	if (!a || !b || !a->top || a->size == 0)
+	if (!a || a->size < 2)
 		return ;
-	node = remove_top(a);
-	push_top(b, node);
-	write(1, "pb\n", 3);
+	swap(a);
+	write(1, "sa\n", 3);
+}
+
+void	sb(t_stack *b)
+{
+	if (!b || b->size < 2)
+		return ;
+	swap(b);
+	write(1, "sb\n", 3);
+}
+
+void	ss(t_stack *a, t_stack *b)
+{
+	int	done;
+
+	done = 0;
+	if (a && a->size > 1)
+	{
+		swap(a);
+		done = 1;
+	}
+	if (b && b->size > 1)
+	{
+		swap(b);
+		done = 1;
+	}
+	if (done)
+		write(1, "ss\n", 3);
 }
 
